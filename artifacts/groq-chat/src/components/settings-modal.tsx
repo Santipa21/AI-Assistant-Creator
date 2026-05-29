@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Eye, EyeOff, Key } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 import { Button } from "./ui/button";
@@ -9,10 +9,9 @@ export function SettingsModal({ open, onOpenChange, apiKey, setApiKey }: any) {
   const [showKey, setShowKey] = useState(false);
   const [tempKey, setTempKey] = useState(apiKey);
 
-  // Sync temp key when opened
-  if (open && tempKey !== apiKey) {
-    setTempKey(apiKey);
-  }
+  useEffect(() => {
+    if (open) setTempKey(apiKey);
+  }, [open]);
 
   const handleSave = () => {
     setApiKey(tempKey);
