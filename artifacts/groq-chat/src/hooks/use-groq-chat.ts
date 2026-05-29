@@ -117,10 +117,13 @@ export function useGroqChat() {
 
     try {
       const conv = conversations.find(c => c.id === currentId) || { messages: [] };
-      const apiMessages = [...conv.messages, userMessage].map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
+      const apiMessages = [
+        { role: "system", content: "Responde siempre en español, independientemente del idioma en que te escriban." },
+        ...[...conv.messages, userMessage].map((m) => ({
+          role: m.role,
+          content: m.content,
+        })),
+      ];
 
       const res = await fetch(GROQ_API_URL, {
         method: "POST",
