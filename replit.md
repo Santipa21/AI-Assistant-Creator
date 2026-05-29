@@ -1,36 +1,49 @@
-# [Project name]
+# Groq Chat
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A ChatGPT-style AI chat interface powered by Groq's API — fast, client-side only, no backend required.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/groq-chat run dev` — run the frontend (port assigned by workflow)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS
+- Routing: wouter
+- Icons: lucide-react
+- Markdown: react-markdown + remark-gfm
+- Syntax highlighting: react-syntax-highlighter
+- State: React hooks only (no external state library)
+- Persistence: localStorage only (no database)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/groq-chat/src/` — all frontend source
+- `artifacts/groq-chat/src/App.tsx` — main app layout
+- `artifacts/groq-chat/src/index.css` — theme + Tailwind base
+- `artifacts/groq-chat/src/components/` — UI components
+- `artifacts/groq-chat/src/hooks/` — custom hooks
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Fully static/client-side — no backend needed, deploys to any static host
+- Groq API called directly from browser via fetch to `https://api.groq.com/openai/v1/chat/completions`
+- Conversations persisted in `localStorage` under `groq_conversations`
+- API key stored in `localStorage` under `groq_api_key`
+- AbortController used to cancel in-flight requests
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Multi-conversation chat with a sidebar (create, rename, delete chats)
+- Markdown rendering with syntax-highlighted code blocks and copy button
+- API key management with show/hide toggle
+- Dark/light mode toggle, persisted to localStorage
+- Streaming-style typing indicator
+- Auto-scroll, multiline input (Enter sends, Shift+Enter = newline)
+- Friendly inline error messages for all Groq API errors
 
 ## User preferences
 
@@ -38,7 +51,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- All `red` CSS placeholders in `index.css` must be replaced with real HSL values or the page renders broken
+- Groq API key is user-supplied and stored client-side only — never sent to any server
+- After any OpenAPI spec change, re-run codegen (not needed for this project — no backend)
 
 ## Pointers
 

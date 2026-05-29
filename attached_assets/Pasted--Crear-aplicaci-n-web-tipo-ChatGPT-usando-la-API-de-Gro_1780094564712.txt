@@ -1,0 +1,130 @@
+# Crear aplicación web tipo ChatGPT usando la API de Groq
+
+Desarrolla una aplicación web completa que pueda desplegarse directamente en GitHub Pages sin necesidad de backend propio.
+
+## Objetivo
+
+Crear un chatbot con una interfaz visual muy similar a ChatGPT que utilice la API de Groq para generar respuestas.
+
+## Requisitos técnicos
+
+* Utilizar únicamente HTML, CSS y JavaScript moderno (ES6+).
+* La aplicación debe ser completamente estática para poder desplegarse en GitHub Pages.
+* No utilizar servidores, bases de datos ni funciones backend.
+* Todo debe ejecutarse en el navegador.
+* El código debe estar bien organizado, comentado y ser fácil de mantener.
+
+## Gestión de API Key
+
+* Incluir una sección de configuración accesible desde la interfaz.
+* Agregar un campo de tipo `password` para ingresar la API Key de Groq.
+* Permitir mostrar u ocultar la API Key mediante un botón de ojo.
+* Guardar la API Key en Local Storage para evitar ingresarla en cada sesión.
+* Validar que exista una API Key antes de enviar mensajes.
+
+## Persistencia de conversaciones
+
+* Guardar automáticamente todas las conversaciones en Local Storage.
+* Mantener historial entre recargas de página.
+* Permitir crear múltiples chats.
+* Mostrar una barra lateral similar a ChatGPT con la lista de conversaciones.
+* Permitir:
+
+  * Crear nuevo chat.
+  * Renombrar chat.
+  * Eliminar chat.
+  * Cambiar entre chats.
+
+## Diseño de interfaz
+
+Crear una interfaz visual inspirada en ChatGPT:
+
+### Sidebar
+
+* Lista de conversaciones.
+* Botón "Nuevo Chat".
+* Botón de configuración.
+* Diseño responsive.
+
+### Área principal
+
+* Mensajes del usuario alineados a la derecha.
+* Mensajes del asistente alineados a la izquierda.
+* Soporte para Markdown en las respuestas.
+* Resaltado de sintaxis para bloques de código.
+* Botón para copiar código.
+* Indicador de carga mientras se espera la respuesta.
+
+### Input
+
+* Campo de texto multilinea.
+* Envío con Enter.
+* Salto de línea con Shift + Enter.
+* Botón de enviar.
+* Botón para detener generación (si aplica).
+
+## Integración con Groq
+
+Usar la API REST de Groq mediante fetch.
+
+Endpoint:
+
+https://api.groq.com/openai/v1/responses
+
+Ejemplo de llamada:
+
+```javascript
+fetch("https://api.groq.com/openai/v1/responses", {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${apiKey}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    model: "openai/gpt-oss-20b",
+    input: userMessage
+  })
+});
+```
+
+## Manejo de errores
+
+* Mostrar errores amigables cuando:
+
+  * La API Key sea inválida.
+  * Exista un error de red.
+  * Se alcance un límite de uso.
+  * La API no responda.
+* Nunca bloquear la interfaz.
+
+## Experiencia de usuario
+
+* Diseño moderno y profesional.
+* Tema oscuro por defecto.
+* Botón para alternar entre modo claro y oscuro.
+* Animaciones suaves.
+* Responsive para móvil, tablet y escritorio.
+* Auto scroll al último mensaje.
+* Mostrar timestamp en cada mensaje.
+
+## Estructura del proyecto
+
+Generar todos los archivos necesarios:
+
+```text
+/
+├── index.html
+├── style.css
+├── app.js
+├── assets/
+└── README.md
+```
+
+## Entregables
+
+1. Código completo listo para ejecutar.
+2. Código listo para desplegar en GitHub Pages.
+3. README con instrucciones de instalación y despliegue.
+4. Sin dependencias innecesarias.
+5. Aspecto visual lo más parecido posible a ChatGPT.
+6. Código funcional desde la primera ejecución.
